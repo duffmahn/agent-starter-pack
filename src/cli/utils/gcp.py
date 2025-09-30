@@ -12,7 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# ruff: noqa: E722
 import os
 import subprocess
 import time
@@ -230,7 +229,8 @@ def verify_credentials() -> dict:
                     credentials.id_token, options={"verify_signature": False}
                 )
                 account = decoded.get("email")
-            except:
+            except Exception:
+                # Failed to decode JWT token - will try other methods
                 pass
 
         # Method 4: Try getting from gcloud config as fallback
@@ -242,7 +242,8 @@ def verify_credentials() -> dict:
                     text=True,
                 )
                 account = result.stdout.strip()
-            except:
+            except Exception:
+                # Failed to get account from gcloud config
                 pass
 
         # Fallback if all methods fail
